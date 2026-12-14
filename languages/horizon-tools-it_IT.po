@@ -605,10 +605,6 @@ msgstr "Tutti i risultati:"
 msgid "P. de confirmation"
 msgstr "P. di conferma"
 
-#: PostTypes/GravityFormConfirmationPageType.php:24
-msgid "Pages de confirmation"
-msgstr "Pagine di conferma"
-
 #: PostTypes/GravityFormConfirmationPageType.php:25
 #: Providers/FormsServiceProvider.php:153
 #: Providers/FormsServiceProvider.php:213
@@ -618,50 +614,6 @@ msgstr "Pagina di conferma"
 #: PostTypes/GravityFormConfirmationPageType.php:26
 msgid "Confirmations"
 msgstr "Conferme"
-
-#: PostTypes/GravityFormConfirmationPageType.php:27
-msgid "Ajouter une page de confirmation"
-msgstr "Aggiungi una pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:28
-msgid "Ajouter une nouvelle page de confirmation"
-msgstr "Aggiungi una nuova pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:29
-msgid "Modifier la page de confirmation"
-msgstr "Modifica la pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:30
-msgid "Nouvelle page de confirmation"
-msgstr "Nuova pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:31
-msgid "Voir la page de confirmation"
-msgstr "Visualizza la pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:32
-msgid "Voir les pages de confirmation"
-msgstr "Visualizza le pagine di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:33
-msgid "Rechercher une page de confirmation"
-msgstr "Cerca una pagina di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:34
-msgid "Aucune page de confirmation trouvée"
-msgstr "Nessuna pagina di conferma trovata"
-
-#: PostTypes/GravityFormConfirmationPageType.php:35
-msgid "Aucune page de confirmation trouvée dans la corbeille"
-msgstr "Nessuna pagina di conferma nel cestino"
-
-#: PostTypes/GravityFormConfirmationPageType.php:36
-msgid "Toutes les pages de confirmation"
-msgstr "Tutte le pagine di conferma"
-
-#: PostTypes/GravityFormConfirmationPageType.php:37
-msgid "Archives des pages de confirmation"
-msgstr "Archivi delle pagine di conferma"
 
 #: PostTypes/GravityFormConfirmationPageType.php:56
 msgid "Configuration de la page"
@@ -706,3 +658,137 @@ msgstr "Tutti gli articoli"
 #: Services/SearchEngineService.php:443
 msgid "Résultats"
 msgstr "Risultati"
+
+#: ACF/AcfFieldEncryptedText.php:34
+msgid "Texte chiffré"
+msgstr "Testo cifrato"
+
+#: ACF/AcfFieldEncryptedText.php:48
+msgid "Valeur affichable"
+msgstr "Valore visualizzabile"
+
+#: ACF/AcfFieldEncryptedText.php:49
+msgid "Affiche la valeur en clair dans l’administration. Décocher pour ne jamais renvoyer la valeur au navigateur (saisie en écriture seule). Sans effet dans un bloc, un répéteur ou un contenu flexible."
+msgstr "Mostra il valore in chiaro nell'amministrazione. Deseleziona per non rimandare mai il valore al browser (inserimento in sola scrittura). Nessun effetto in un blocco, un ripetitore o un contenuto flessibile."
+
+#: ACF/AcfFieldEncryptedText.php:71
+msgid "APP_KEY absente : ce champ chiffré ne peut être ni lu ni enregistré."
+msgstr "APP_KEY mancante: questo campo cifrato non può essere né letto né salvato."
+
+#: ACF/AcfFieldEncryptedText.php:76
+msgid "Une valeur est enregistrée mais illisible avec la clé actuelle (APP_KEY changée ou base importée d’un autre environnement). Ressaisir la valeur, ou restaurer l’ancienne clé."
+msgstr "Un valore è salvato ma non è leggibile con la chiave attuale (APP_KEY cambiata o database importato da un altro ambiente). Reinserisci il valore o ripristina la chiave precedente."
+
+#: ACF/AcfFieldEncryptedText.php:85
+msgid "•••••••• (valeur enregistrée — laisser vide pour la conserver)"
+msgstr "•••••••• (valore salvato — lascia vuoto per conservarlo)"
+
+#: ACF/AcfFieldEncryptedText.php:100 ACF/AcfFieldEncryptedText.php:123
+msgid "Afficher"
+msgstr "Mostra"
+
+#: ACF/AcfFieldEncryptedText.php:108
+msgid "Effacer la valeur enregistrée"
+msgstr "Cancella il valore salvato"
+
+#: ACF/AcfFieldEncryptedText.php:122
+msgid "Masquer"
+msgstr "Nascondi"
+
+#: ACF/AcfFieldEncryptedText.php:362
+msgid "Clé de chiffrement (APP_KEY) absente : impossible d’enregistrer cette valeur."
+msgstr "Chiave di cifratura (APP_KEY) mancante: impossibile salvare questo valore."
+
+#: Fields/Medias/ImageField.php:52
+msgid "Image informative"
+msgstr "Immagine informativa"
+
+#: Fields/Medias/ImageField.php:53
+msgid "À cocher si l'image apporte une information absente du texte qui l'accompagne (schéma, chiffre, produit, texte dans l'image) : son texte alternatif de la médiathèque est alors lu. Sinon, elle est ignorée par les lecteurs d'écran."
+msgstr "Seleziona se l'immagine fornisce un'informazione assente dal testo che la accompagna (schema, cifra, prodotto, testo nell'immagine): viene allora letto il suo testo alternativo della libreria media. Altrimenti, viene ignorata dagli screen reader."
+
+#: Fields/Medias/ImageField.php:63
+msgid "Texte alternatif"
+msgstr "Testo alternativo"
+
+#: Fields/Medias/ImageField.php:64
+msgid "Facultatif. Par défaut, le texte alternatif de l'image dans la médiathèque est utilisé. À renseigner pour le remplacer dans ce bloc : décrire l'information portée par l'image dans ce contexte, pas son apparence."
+msgstr "Facoltativo. Per impostazione predefinita viene usato il testo alternativo dell'immagine nella libreria media. Compila per sostituirlo in questo blocco: descrivi l'informazione che l'immagine fornisce in questo contesto, non il suo aspetto."
+
+#: Fields/Medias/ImageField.php:79
+msgid "Les images portent une information"
+msgstr "Le immagini forniscono informazioni"
+
+#: Fields/Medias/ImageField.php:80
+msgid "À cocher si les images apportent une information (produits, réalisations, schémas). Chaque image doit alors avoir un texte alternatif dans la médiathèque. Sinon, elles sont ignorées par les lecteurs d'écran."
+msgstr "Seleziona se le immagini forniscono informazioni (prodotti, realizzazioni, schemi). Ogni immagine deve allora avere un testo alternativo nella libreria media. Altrimenti, vengono ignorate dagli screen reader."
+
+#: Fields/Medias/VideoField.php:69
+msgid "Sous-titres (.vtt)"
+msgstr "Sottotitoli (.vtt)"
+
+#: Fields/Medias/VideoField.php:72
+msgid "Obligatoires (accessibilité) si la vidéo contient de la parole. Pour une vidéo YouTube, les sous-titres se gèrent sur YouTube."
+msgstr "Obbligatori (accessibilità) se il video contiene parlato. Per un video YouTube, i sottotitoli si gestiscono su YouTube."
+
+#: Fields/Medias/VideoField.php:77
+msgid "Transcription"
+msgstr "Trascrizione"
+
+#: Fields/Medias/VideoField.php:78
+msgid "Texte de ce qui est dit et montré dans la vidéo. Obligatoire si la vidéo porte une information (accessibilité) ; inutile pour une vidéo décorative."
+msgstr "Testo di ciò che viene detto e mostrato nel video. Obbligatorio se il video fornisce informazioni (accessibilità); inutile per un video decorativo."
+
+#: Hooks/DefaultMailSenderHooks.php:107
+msgid "Aucune adresse d'expéditeur globale n'est définie : ce champ fait foi."
+msgstr "Nessun indirizzo mittente globale definito: fa fede questo campo."
+
+#: Hooks/DefaultMailSenderHooks.php:110
+#, php-format
+msgid "Laissé sur <code>%1$s</code>, ce champ suit l'expéditeur global du site, soit <strong>%2$s</strong>. Saisissez une adresse pour ne changer que cette notification."
+msgstr "Se lasciato su <code>%1$s</code>, questo campo segue il mittente globale del sito, cioè <strong>%2$s</strong>. Inserisci un indirizzo per modificare solo questa notifica."
+
+#: Hooks/DefaultMailSenderHooks.php:119
+msgid "Aucun nom d'expéditeur global n'est défini : laissé vide, l'e-mail s'affichera sous la seule adresse d'expéditeur."
+msgstr "Nessun nome mittente globale definito: se lasciato vuoto, l'e-mail mostrerà solo l'indirizzo del mittente."
+
+#: Hooks/DefaultMailSenderHooks.php:126
+#, php-format
+msgid "Laissé vide, ce champ suit le nom d'expéditeur global du site, soit <strong>%s</strong>."
+msgstr "Se lasciato vuoto, questo campo segue il nome mittente globale del sito, cioè <strong>%s</strong>."
+
+#: Hooks/DefaultMailSenderHooks.php:129
+msgid "Laissé vide sur une notification adressée à l'équipe, la réponse est dirigée vers l'adresse saisie par le visiteur dans le formulaire."
+msgstr "Se lasciato vuoto in una notifica destinata al team, le risposte vanno all'indirizzo inserito dal visitatore nel modulo."
+
+#: Hooks/DefaultMailSenderHooks.php:194
+msgid "E-mails"
+msgstr "E-mail"
+
+#: Hooks/DefaultMailSenderHooks.php:195 Hooks/DefaultMailSenderHooks.php:237
+msgid "Expéditeur des e-mails"
+msgstr "Mittente delle e-mail"
+
+#: Hooks/DefaultMailSenderHooks.php:238
+msgid "Ces deux valeurs servent de défaut à toutes les notifications de formulaire et à tous les e-mails envoyés par WordPress. Une notification qui définit son propre expéditeur garde le sien."
+msgstr "Questi due valori sono quelli predefiniti per tutte le notifiche dei moduli e tutte le e-mail inviate da WordPress. Una notifica che definisce il proprio mittente lo mantiene."
+
+#: Hooks/DefaultMailSenderHooks.php:248
+msgid "Adresse d'expéditeur"
+msgstr "Indirizzo del mittente"
+
+#: Hooks/DefaultMailSenderHooks.php:250
+msgid "Utilisez une adresse du domaine du site, sans quoi les e-mails risquent d'être classés en indésirables. Laissée vide, chaque notification garde son propre réglage."
+msgstr "Usa un indirizzo del dominio del sito, altrimenti le e-mail rischiano di finire nello spam. Se lasciato vuoto, ogni notifica mantiene la propria impostazione."
+
+#: Hooks/DefaultMailSenderHooks.php:258
+msgid "Veuillez saisir une adresse e-mail valide."
+msgstr "Inserisci un indirizzo e-mail valido."
+
+#: Hooks/DefaultMailSenderHooks.php:264
+msgid "Nom d'expéditeur"
+msgstr "Nome del mittente"
+
+#: Hooks/DefaultMailSenderHooks.php:266
+msgid "Libellé affiché à la place de l'adresse dans la boîte de réception du destinataire."
+msgstr "Etichetta mostrata al posto dell'indirizzo nella casella di posta del destinatario."

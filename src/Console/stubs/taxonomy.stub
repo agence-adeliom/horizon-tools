@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace %%NAMESPACE%%;
 
 use %%PARENT_NAMESPACE%%;
+use Adeliom\HorizonTools\Labels\Gender;
+use Adeliom\HorizonTools\Labels\Noun;
+use Adeliom\HorizonTools\Services\ObjectLabelService;
 
 class %%CLASS%% extends %%PARENT%%
 {
@@ -18,19 +21,7 @@ class %%CLASS%% extends %%PARENT%%
     public function getConfig(array $config = []): array
     {
         $config['args']= [
-            'label'=> '%%TAXONOMY_NAME%%',
-            'labels'=> [
-                'add_new_item'=> 'Ajouter un nouvel élément',
-                'edit_item'=> 'Modifier l’élément',
-                'new_item'=> 'Nouvel élément',
-                'view_item'=> 'Voir l’élément',
-                'view_items'=> 'Voir les éléments',
-                'search_items'=> 'Rechercher un élément',
-                'not_found'=> 'Aucun élément trouvé',
-                'not_found_in_trash'=> 'Aucun élément trouvé dans la corbeille',
-                'all_items'=> 'Tous les éléments',
-                'archives'=> 'Archives des éléments'
-            ],
+            'labels' => %%LABELS%%,
             'show_ui' => true,
             'show_in_quick_edit' => %%SHOW_IN_QUICK_EDIT%%,
             'meta_box_cb' => %%SHOW_IN_POST%%, // Show meta-box in Classic Editor posts

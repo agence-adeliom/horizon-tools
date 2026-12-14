@@ -41,7 +41,13 @@ wp acorn encryption:snapshot  # Sauvegarde les valeurs chiffrées locales avant 
 wp acorn encryption:restore   # Les restaure après l'import : options absentes/vides/illisibles, métadonnées chiffrées illisibles seulement ; instantané conservé si des entrées sont ignorées
 ```
 
-There is no unit test suite. `tests/integration/*.php` are integration checks run from a consuming Horizon project with `wp eval-file` (they need WordPress, ACF and Acorn); each exits with code 1 on failure. Run them with the container's absolute path, e.g. `wp eval-file /var/www/html/vendor/agence-adeliom/horizon-tools/tests/integration/<x>.php`. They have no `declare(strict_types=1)`: WP-CLI `eval-file` refuses it as the first statement.
+Tests, run by GitHub Actions on every pull request and push to `sage/11` (`.github/workflows/tests.yml`, about 1 minute):
+
+- `php tests/run.php`: unit tests in `tests/unit/*.php`, without WordPress nor Composer dependencies (a PSR-4 autoloader on `src/` only). Only self-contained classes can be tested there (e.g. `Labels/`).
+- PHP syntax of `src/` and `tests/` on PHP 8.2, 8.3 and 8.4, `composer validate`, and Prettier on the PHP files changed by the pull request (many older files are not formatted yet).
+- `tests/i18n-check.sh` (needs WP-CLI and gettext): `languages/horizon-tools.pot` must hold exactly the strings of `src/` (`wp i18n make-pot`), every `.po` must be valid, hold the same strings and translate them all, and every `.mo` must match its `.po`. Adding a translatable string therefore means updating the `.pot`, translating it in the 5 `.po` files and recompiling the `.mo` files.
+
+`tests/integration/*.php` are integration checks run from a consuming Horizon project with `wp eval-file` (they need WordPress, ACF and Acorn); each exits with code 1 on failure. Run them with the container's absolute path, e.g. `wp eval-file /var/www/html/vendor/agence-adeliom/horizon-tools/tests/integration/<x>.php`. They have no `declare(strict_types=1)`: WP-CLI `eval-file` refuses it as the first statement.
 
 ## Architecture
 
@@ -129,5 +135,5 @@ Known unsupported paths (documented in README « Limites connues »): classic AC
 - Prettier with `@prettier/plugin-php`: 140 char width, 4-space indent, single quotes, trailing commas
 - All files use `declare(strict_types=1)`
 - PSR-4 autoloading: `Adeliom\HorizonTools\` → `src/`
-- French language for WordPress admin labels in stubs and default strings
+- French language for WordPress admin labels in stubs and default strings. Post type and taxonomy labels come from `Services/ObjectLabelService::postType()` / `::taxonomy()`, fed with one `Labels/Noun` per language (`Noun::fr/en/de/es/it`, `Labels/Gender`); one grammar class per language in `Labels/Grammar/`, the noun is picked from `determine_locale()`. `make:posttype` / `make:taxonomy` ask the nouns for each language of `back-office.languages` through `CommandService::askObjectLabels()`
 - Typed parameters and return types on all methods

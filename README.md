@@ -208,6 +208,28 @@ Experience the versatility of WordPress Horizon Tools as you tailor your develop
 - **Create a Hook**: Construct a new Hook class with the `make:hook` command.
 - **Create a Repository**: Build a new Repository class with the `make:repository` command.
 
+#### Admin labels for PostTypes and Taxonomies (fr, en, de, es, it)
+
+`make:posttype` and `make:taxonomy` ask, for each back-office language, the name displayed in the back-office: singular, plural (suggested), grammatical gender (not in English) and, for a French or Italian name starting with « h », the elision. The generated class then builds all its admin labels with the articles and agreements of each language:
+
+```php
+'labels' => ObjectLabelService::postType(
+    Noun::fr('Offre', 'Offres', Gender::Feminine),           // Modifier l'offre, Nouvelle offre, Aucune offre trouvée
+    Noun::en('Job offer', 'Job offers'),                     // Edit job offer, No job offers found
+    Noun::de('Stellenangebot', 'Stellenangebote', Gender::Neuter), // Neues Stellenangebot
+    Noun::es('Oferta', 'Ofertas', Gender::Feminine),         // Nueva oferta, Oferta publicada.
+    Noun::it('Offerta', 'Offerte', Gender::Feminine),        // Nuova offerta, Tutte le offerte
+),
+'labels' => ObjectLabelService::taxonomy(Noun::fr('Catégorie', 'Catégories', Gender::Feminine)),
+'labels' => ObjectLabelService::postType(Noun::fr('Héros', 'Héros', Gender::Masculine, elision: false)), // h aspiré : le héros
+```
+
+- `Adeliom\HorizonTools\Services\ObjectLabelService` returns the 29 labels of a post type and the 22 labels of a taxonomy, in the language of the back-office user (`determine_locale()`). Without a noun in that language, the first noun is used.
+- `Noun::fr()`, `Noun::es()` and `Noun::it()` need a masculine or feminine `Gender`, `Noun::de()` also accepts `Gender::Neuter`, `Noun::en()` has no gender. `elision: false` (French, Italian) handles an aspirated h; `an: true` forces « an » in English.
+- The languages asked by the commands come from the `languages` key of `config/back-office.php` (default `['fr']`), or from `--languages=fr,en`.
+- Questions can be answered in advance, one value per language in that order: `--singular=Offre --singular="Job offer" --plural=Offres --plural="Job offers" --gender=f`, plus `--h-aspire`.
+- `ObjectLabelService` can replace the hand-written `labels` array of an existing class.
+
 #### List elements with commands
 
 - **List PostTypes**: Retrieve a list of all PostTypes with the `list:posttypes` command.
@@ -514,6 +536,10 @@ Après la restauration, le fichier est supprimé (`--keep` pour le conserver). I
 `encryption:status` distingue les valeurs illisibles : pour les options et métadonnées, ressaisir ou lancer `encryption:restore` ; pour les jetons des contenus (posts, options « (contenu) »), hors instantané, ressaisir ou remettre l’ancienne clé dans `APP_PREVIOUS_KEYS`. `encryption:rotate` échoue (code de sortie non nul, valeurs listées) si une valeur est illisible ou n’a pas pu être réécrite.
 
 Avec une clé commune à tous les environnements, rien à faire.
+
+## Tests
+
+GitHub Actions runs quick checks on every pull request (`.github/workflows/tests.yml`): PHP syntax on PHP 8.2 to 8.4, unit tests without WordPress (`php tests/run.php`), `composer validate`, Prettier on the changed PHP files and the translation catalogues (`tests/i18n-check.sh`, which needs WP-CLI and gettext). Integration checks that need WordPress, ACF and Acorn live in `tests/integration` and run from a Horizon project with `wp eval-file`.
 
 ## Limites connues
 

@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace %%NAMESPACE%%;
 
 use %%PARENT_NAMESPACE%%;
+use Adeliom\HorizonTools\Labels\Gender;
+use Adeliom\HorizonTools\Labels\Noun;
+use Adeliom\HorizonTools\Services\ObjectLabelService;
 
 class %%CLASS%% extends %%PARENT%%
 {
@@ -19,29 +22,7 @@ class %%CLASS%% extends %%PARENT%%
     public function getConfig(array $config = []): array
     {
         $config['args'] =[
-            'label'=> '%%CPT_NAME%%',
-            'labels'=>[
-                'name'=> '%%CPT_NAME%%',
-                'singular_name'=> '%%CPT_NAME%%',
-                'menu_name'=> '%%CPT_NAME%%',
-                'add_new'=> 'Ajouter un élément',
-                'add_new_item'=> 'Ajouter un nouvel élément',
-                'edit_item'=> 'Modifier l’élément',
-                'new_item'=> 'Nouvel élément',
-                'view_item'=> 'Voir l’élément',
-                'view_items'=> 'Voir les éléments',
-                'search_items'=> 'Rechercher un élément',
-                'not_found'=> 'Aucun élément trouvé',
-                'not_found_in_trash'=> 'Aucun élément trouvé dans la corbeille',
-                'all_items'=> 'Tous les éléments',
-                'archives'=> 'Archives des éléments',
-                'item_published'=> 'Élément publié.',
-                'item_published_privately'=> 'Élément publié en privé.',
-                'item_reverted_to_draft'=> 'Élément remis en brouillon.',
-                'item_trashed'=> 'Élément mis à la corbeille.',
-                'item_scheduled'=> 'Élément planifié.',
-                'item_updated'=> 'Élément mis à jour.',
-            ],
+            'labels' => %%LABELS%%,
             'menu_icon'=> 'dashicons-admin-post',
             'supports'=> %%POST_TYPE_SUPPORTS%%,
             'show_in_rest' => %%POST_TYPE_SUPPORTS_REST%%,
