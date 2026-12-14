@@ -135,7 +135,9 @@ class BlockServiceProvider extends SageServiceProvider
 
                                             echo view('blocks/' . $category . '/' . str_replace('acf/', '', $block['name']), [
                                                 'block' => $block,
-                                                'fields' => get_fields(),
+                                                // get_fields() renvoie false pour un bloc sans données : les composants typés array
+                                                // planteraient (erreur 500 sur la page entière).
+                                                'fields' => get_fields() ?: [],
                                                 'context' => $class->addToContext(),
                                             ]);
                                         } else {
