@@ -20,7 +20,7 @@ class BlockServiceProvider extends SageServiceProvider
     public function boot(): void
     {
         add_action('acf/init', function () {
-            $blocksVersion = Config::get('acf.blocks.version', 1);
+            $blocksVersion = Config::get('acf.blocks.version') ?? self::getDefaultBlocksVersion();
             $blocksApiVersion = Config::get('acf.blocks.api.version', 2);
 
             $this->initBlocks(blocksVersion: $blocksVersion, blocksApiVersion: $blocksApiVersion);
@@ -30,6 +30,20 @@ class BlockServiceProvider extends SageServiceProvider
             add_filter('allowed_block_types_all', [$this, 'unregisterBlocks'], 10, 2);
             add_filter('block_categories_all', [$this, 'registerCustomBlockCategories'], 10, 2);
         }
+    }
+
+    /*
+     * Version des blocs ACF quand le thème ne la fixe pas (config acf.blocks.version).
+     * Depuis WordPress 7.0, l'éditeur s'affiche toujours dans un iframe : ACF y masque le
+     * bouton crayon (bascule aperçu/édition) des blocs en version 1. Les blocs en version 3
+     * ont leur propre bouton « Edit Block », géré correctement à partir d'ACF 6.6.
+     */
+    private static function getDefaultBlocksVersion(): int
+    {
+        $isIframedEditor = version_compare($GLOBALS['wp_version'] ?? '0', '7.0', '>=');
+        $acfSupportsV3 = defined('ACF_VERSION') && version_compare(ACF_VERSION, '6.6', '>=');
+
+        return $isIframedEditor && $acfSupportsV3 ? 3 : 1;
     }
 
     private function initBlocks(int $blocksVersion = 3, int $blocksApiVersion = 3): void
