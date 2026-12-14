@@ -10,8 +10,12 @@ use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
 corepack_enable: false
-omit_containers: [db, ddev-ssh-agent]
+omit_containers: [db]
 performance_mode: none
+hooks:
+    post-start:
+        # Charge la clé SSH de l'hôte dans l'agent de DDEV : Composer clone les paquets Horizon (git@github.com).
+        - exec-host: ddev auth ssh
 
 # Key features of DDEV's config.yaml:
 
