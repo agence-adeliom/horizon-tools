@@ -12,12 +12,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:agence-adeliom/horizon-querybuilder.git",
-                "reference": "4941c398b017e44656e3196c0cbc05e650518008"
+                "reference": "c982ebf993e3c72a460d27917883a9ab7640d70d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/agence-adeliom/horizon-querybuilder/zipball/4941c398b017e44656e3196c0cbc05e650518008",
-                "reference": "4941c398b017e44656e3196c0cbc05e650518008",
+                "url": "https://api.github.com/repos/agence-adeliom/horizon-querybuilder/zipball/c982ebf993e3c72a460d27917883a9ab7640d70d",
+                "reference": "c982ebf993e3c72a460d27917883a9ab7640d70d",
                 "shasum": ""
             },
             "require": {
@@ -40,11 +40,7 @@
                 }
             ],
             "description": "QueryBuilder for WordPress, made by the Adeliom Agency",
-            "support": {
-                "source": "https://github.com/agence-adeliom/horizon-querybuilder/tree/main",
-                "issues": "https://github.com/agence-adeliom/horizon-querybuilder/issues"
-            },
-            "time": "2026-01-30T13:51:46+00:00"
+            "time": "2026-12-14T16:17:52+00:00"
         },
         {
             "name": "brick/math",
@@ -6675,5 +6671,5 @@
         "php": ">=8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
