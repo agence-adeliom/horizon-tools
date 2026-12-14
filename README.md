@@ -208,17 +208,27 @@ Experience the versatility of WordPress Horizon Tools as you tailor your develop
 - **Create a Hook**: Construct a new Hook class with the `make:hook` command.
 - **Create a Repository**: Build a new Repository class with the `make:repository` command.
 
-#### French admin labels for PostTypes and Taxonomies
+#### Admin labels for PostTypes and Taxonomies (fr, en, de, es, it)
 
-`make:posttype` and `make:taxonomy` ask for the name displayed in the back-office: singular, plural (suggested), grammatical gender and, for a name starting with « h », whether the h is aspirated. The generated class then builds all its admin labels, with French articles and agreements:
+`make:posttype` and `make:taxonomy` ask, for each back-office language, the name displayed in the back-office: singular, plural (suggested), grammatical gender (not in English) and, for a French or Italian name starting with « h », the elision. The generated class then builds all its admin labels with the articles and agreements of each language:
 
 ```php
-'labels' => ObjectLabelService::postType('Offre', 'Offres', true),          // Modifier l'offre, Nouvelle offre, Aucune offre trouvée
-'labels' => ObjectLabelService::taxonomy('Catégorie', 'Catégories', true),  // Ajouter une nouvelle catégorie
-'labels' => ObjectLabelService::postType('Héros', 'Héros', false, elision: false), // h aspiré : Modifier le héros
+'labels' => ObjectLabelService::postType(
+    Noun::fr('Offre', 'Offres', Gender::Feminine),           // Modifier l'offre, Nouvelle offre, Aucune offre trouvée
+    Noun::en('Job offer', 'Job offers'),                     // Edit job offer, No job offers found
+    Noun::de('Stellenangebot', 'Stellenangebote', Gender::Neuter), // Neues Stellenangebot
+    Noun::es('Oferta', 'Ofertas', Gender::Feminine),         // Nueva oferta, Oferta publicada.
+    Noun::it('Offerta', 'Offerte', Gender::Feminine),        // Nuova offerta, Tutte le offerte
+),
+'labels' => ObjectLabelService::taxonomy(Noun::fr('Catégorie', 'Catégories', Gender::Feminine)),
+'labels' => ObjectLabelService::postType(Noun::fr('Héros', 'Héros', Gender::Masculine, elision: false)), // h aspiré : le héros
 ```
 
-`Adeliom\HorizonTools\Services\ObjectLabelService` returns the 29 labels of a post type and the 22 labels of a taxonomy. It can replace the hand-written `labels` array of an existing class. The questions can be answered in advance: `--singular=Offre --plural=Offres --gender=f`, plus `--h-aspire` for an aspirated h.
+- `Adeliom\HorizonTools\Services\ObjectLabelService` returns the 29 labels of a post type and the 22 labels of a taxonomy, in the language of the back-office user (`determine_locale()`). Without a noun in that language, the first noun is used.
+- `Noun::fr()`, `Noun::es()` and `Noun::it()` need a masculine or feminine `Gender`, `Noun::de()` also accepts `Gender::Neuter`, `Noun::en()` has no gender. `elision: false` (French, Italian) handles an aspirated h; `an: true` forces « an » in English.
+- The languages asked by the commands come from the `languages` key of `config/back-office.php` (default `['fr']`), or from `--languages=fr,en`.
+- Questions can be answered in advance, one value per language in that order: `--singular=Offre --singular="Job offer" --plural=Offres --plural="Job offers" --gender=f`, plus `--h-aspire`.
+- `ObjectLabelService` can replace the hand-written `labels` array of an existing class.
 
 #### List elements with commands
 

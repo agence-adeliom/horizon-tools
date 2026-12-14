@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace %%NAMESPACE%%;
 
 use %%PARENT_NAMESPACE%%;
+use Adeliom\HorizonTools\Labels\Gender;
+use Adeliom\HorizonTools\Labels\Noun;
 use Adeliom\HorizonTools\Services\ObjectLabelService;
 
 class %%CLASS%% extends %%PARENT%%
@@ -20,7 +22,6 @@ class %%CLASS%% extends %%PARENT%%
     public function getConfig(array $config = []): array
     {
         $config['args'] =[
-            'label' => %%LABEL%%,
             'labels' => %%LABELS%%,
             'menu_icon'=> 'dashicons-admin-post',
             'supports'=> %%POST_TYPE_SUPPORTS%%,

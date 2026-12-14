@@ -10,7 +10,7 @@ use Adeliom\HorizonTools\Services\CommandService;
 
 class MakePostType extends Command
 {
-    protected $signature = 'make:posttype {name?} {--singular= : Singular name displayed in the back-office} {--plural= : Plural name} {--gender= : f or m} {--h-aspire : The initial h is aspirated (« le héros »)}';
+    protected $signature = 'make:posttype {name?} {--languages= : Back-office languages, e.g. fr,en (default: back-office.languages config)} {--singular=* : Singular name, one per language} {--plural=* : Plural name, one per language} {--gender=* : f, m or n (German), one per language} {--h-aspire : No elision before an initial h (« le héros »)}';
     protected $description = 'Create a new post-type';
 
     public function getPath(): string
@@ -65,8 +65,7 @@ class MakePostType extends Command
             className: $className,
             template: $this->getTemplate(),
             postTypeSupports: $supports,
-            labelsCode: CommandService::objectLabelsCode('postType', $labels),
-            label: $labels['plural']
+            labelsCode: CommandService::objectLabelsCode('postType', $labels)
         );
 
         switch ($result) {
