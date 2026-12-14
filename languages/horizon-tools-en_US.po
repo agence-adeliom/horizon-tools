@@ -638,3 +638,137 @@ msgstr "All articles"
 #: Services/SearchEngineService.php:443
 msgid "Résultats"
 msgstr "Results"
+
+#: ACF/AcfFieldEncryptedText.php:34
+msgid "Texte chiffré"
+msgstr "Encrypted text"
+
+#: ACF/AcfFieldEncryptedText.php:48
+msgid "Valeur affichable"
+msgstr "Viewable value"
+
+#: ACF/AcfFieldEncryptedText.php:49
+msgid "Affiche la valeur en clair dans l’administration. Décocher pour ne jamais renvoyer la valeur au navigateur (saisie en écriture seule). Sans effet dans un bloc, un répéteur ou un contenu flexible."
+msgstr "Shows the value in plain text in the admin. Uncheck to never send the value back to the browser (write-only input). No effect in a block, a repeater or flexible content."
+
+#: ACF/AcfFieldEncryptedText.php:71
+msgid "APP_KEY absente : ce champ chiffré ne peut être ni lu ni enregistré."
+msgstr "APP_KEY missing: this encrypted field can be neither read nor saved."
+
+#: ACF/AcfFieldEncryptedText.php:76
+msgid "Une valeur est enregistrée mais illisible avec la clé actuelle (APP_KEY changée ou base importée d’un autre environnement). Ressaisir la valeur, ou restaurer l’ancienne clé."
+msgstr "A value is saved but cannot be read with the current key (APP_KEY changed or database imported from another environment). Enter the value again, or restore the previous key."
+
+#: ACF/AcfFieldEncryptedText.php:85
+msgid "•••••••• (valeur enregistrée — laisser vide pour la conserver)"
+msgstr "•••••••• (saved value — leave empty to keep it)"
+
+#: ACF/AcfFieldEncryptedText.php:100 ACF/AcfFieldEncryptedText.php:123
+msgid "Afficher"
+msgstr "Show"
+
+#: ACF/AcfFieldEncryptedText.php:108
+msgid "Effacer la valeur enregistrée"
+msgstr "Clear the saved value"
+
+#: ACF/AcfFieldEncryptedText.php:122
+msgid "Masquer"
+msgstr "Hide"
+
+#: ACF/AcfFieldEncryptedText.php:362
+msgid "Clé de chiffrement (APP_KEY) absente : impossible d’enregistrer cette valeur."
+msgstr "Encryption key (APP_KEY) missing: this value cannot be saved."
+
+#: Fields/Medias/ImageField.php:52
+msgid "Image informative"
+msgstr "Informative image"
+
+#: Fields/Medias/ImageField.php:53
+msgid "À cocher si l'image apporte une information absente du texte qui l'accompagne (schéma, chiffre, produit, texte dans l'image) : son texte alternatif de la médiathèque est alors lu. Sinon, elle est ignorée par les lecteurs d'écran."
+msgstr "Check if the image conveys information missing from its accompanying text (diagram, figure, product, text in the image): its alternative text from the media library is then read. Otherwise, screen readers ignore it."
+
+#: Fields/Medias/ImageField.php:63
+msgid "Texte alternatif"
+msgstr "Alternative text"
+
+#: Fields/Medias/ImageField.php:64
+msgid "Facultatif. Par défaut, le texte alternatif de l'image dans la médiathèque est utilisé. À renseigner pour le remplacer dans ce bloc : décrire l'information portée par l'image dans ce contexte, pas son apparence."
+msgstr "Optional. By default, the image's alternative text from the media library is used. Fill in to replace it in this block: describe the information the image conveys in this context, not its appearance."
+
+#: Fields/Medias/ImageField.php:79
+msgid "Les images portent une information"
+msgstr "The images convey information"
+
+#: Fields/Medias/ImageField.php:80
+msgid "À cocher si les images apportent une information (produits, réalisations, schémas). Chaque image doit alors avoir un texte alternatif dans la médiathèque. Sinon, elles sont ignorées par les lecteurs d'écran."
+msgstr "Check if the images convey information (products, projects, diagrams). Each image must then have an alternative text in the media library. Otherwise, screen readers ignore them."
+
+#: Fields/Medias/VideoField.php:69
+msgid "Sous-titres (.vtt)"
+msgstr "Subtitles (.vtt)"
+
+#: Fields/Medias/VideoField.php:72
+msgid "Obligatoires (accessibilité) si la vidéo contient de la parole. Pour une vidéo YouTube, les sous-titres se gèrent sur YouTube."
+msgstr "Required (accessibility) if the video contains speech. For a YouTube video, subtitles are managed on YouTube."
+
+#: Fields/Medias/VideoField.php:77
+msgid "Transcription"
+msgstr "Transcript"
+
+#: Fields/Medias/VideoField.php:78
+msgid "Texte de ce qui est dit et montré dans la vidéo. Obligatoire si la vidéo porte une information (accessibilité) ; inutile pour une vidéo décorative."
+msgstr "Text of what is said and shown in the video. Required if the video conveys information (accessibility); unnecessary for a decorative video."
+
+#: Hooks/DefaultMailSenderHooks.php:107
+msgid "Aucune adresse d'expéditeur globale n'est définie : ce champ fait foi."
+msgstr "No global sender address is set: this field applies."
+
+#: Hooks/DefaultMailSenderHooks.php:110
+#, php-format
+msgid "Laissé sur <code>%1$s</code>, ce champ suit l'expéditeur global du site, soit <strong>%2$s</strong>. Saisissez une adresse pour ne changer que cette notification."
+msgstr "Left on <code>%1$s</code>, this field follows the site's global sender, i.e. <strong>%2$s</strong>. Enter an address to change this notification only."
+
+#: Hooks/DefaultMailSenderHooks.php:119
+msgid "Aucun nom d'expéditeur global n'est défini : laissé vide, l'e-mail s'affichera sous la seule adresse d'expéditeur."
+msgstr "No global sender name is set: if left empty, the email will show the sender address only."
+
+#: Hooks/DefaultMailSenderHooks.php:126
+#, php-format
+msgid "Laissé vide, ce champ suit le nom d'expéditeur global du site, soit <strong>%s</strong>."
+msgstr "Left empty, this field follows the site's global sender name, i.e. <strong>%s</strong>."
+
+#: Hooks/DefaultMailSenderHooks.php:129
+msgid "Laissé vide sur une notification adressée à l'équipe, la réponse est dirigée vers l'adresse saisie par le visiteur dans le formulaire."
+msgstr "Left empty on a notification sent to the team, replies go to the address the visitor entered in the form."
+
+#: Hooks/DefaultMailSenderHooks.php:194
+msgid "E-mails"
+msgstr "Emails"
+
+#: Hooks/DefaultMailSenderHooks.php:195 Hooks/DefaultMailSenderHooks.php:237
+msgid "Expéditeur des e-mails"
+msgstr "Email sender"
+
+#: Hooks/DefaultMailSenderHooks.php:238
+msgid "Ces deux valeurs servent de défaut à toutes les notifications de formulaire et à tous les e-mails envoyés par WordPress. Une notification qui définit son propre expéditeur garde le sien."
+msgstr "These two values are the default for all form notifications and all emails sent by WordPress. A notification that sets its own sender keeps it."
+
+#: Hooks/DefaultMailSenderHooks.php:248
+msgid "Adresse d'expéditeur"
+msgstr "Sender address"
+
+#: Hooks/DefaultMailSenderHooks.php:250
+msgid "Utilisez une adresse du domaine du site, sans quoi les e-mails risquent d'être classés en indésirables. Laissée vide, chaque notification garde son propre réglage."
+msgstr "Use an address on the site's domain, otherwise emails may be marked as spam. Left empty, each notification keeps its own setting."
+
+#: Hooks/DefaultMailSenderHooks.php:258
+msgid "Veuillez saisir une adresse e-mail valide."
+msgstr "Please enter a valid email address."
+
+#: Hooks/DefaultMailSenderHooks.php:264
+msgid "Nom d'expéditeur"
+msgstr "Sender name"
+
+#: Hooks/DefaultMailSenderHooks.php:266
+msgid "Libellé affiché à la place de l'adresse dans la boîte de réception du destinataire."
+msgstr "Label shown instead of the address in the recipient's inbox."

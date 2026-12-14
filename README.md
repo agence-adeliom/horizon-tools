@@ -537,6 +537,10 @@ Après la restauration, le fichier est supprimé (`--keep` pour le conserver). I
 
 Avec une clé commune à tous les environnements, rien à faire.
 
+## Tests
+
+GitHub Actions runs quick checks on every pull request (`.github/workflows/tests.yml`): PHP syntax on PHP 8.2 to 8.4, unit tests without WordPress (`php tests/run.php`), `composer validate`, Prettier on the changed PHP files and the translation catalogues (`tests/i18n-check.sh`, which needs WP-CLI and gettext). Integration checks that need WordPress, ACF and Acorn live in `tests/integration` and run from a Horizon project with `wp eval-file`.
+
 ## Limites connues
 
 - **Widget ACF classique (hors éditeur de blocs)** : non couvert. Seuls les widgets « Bloc » (`widget_block`) sont traités.
