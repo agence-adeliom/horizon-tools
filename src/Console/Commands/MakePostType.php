@@ -10,7 +10,7 @@ use Adeliom\HorizonTools\Services\CommandService;
 
 class MakePostType extends Command
 {
-    protected $signature = 'make:posttype {name?}';
+    protected $signature = 'make:posttype {name?} {--singular= : Singular name displayed in the back-office} {--plural= : Plural name} {--gender= : f or m} {--h-aspire : The initial h is aspirated (« le héros »)}';
     protected $description = 'Create a new post-type';
 
     public function getPath(): string
@@ -34,6 +34,8 @@ class MakePostType extends Command
         while (null === $name) {
             $name = $this->ask('What is the relative path of the post-type? (Folder/Of/My/PostTypeFile)');
         }
+
+        $labels = CommandService::askObjectLabels($this, CommandService::getFolderStructure($name)['class']);
 
         $isGutenberg = $this->confirm('Do you want to use Gutenberg editor?', default: true);
 
@@ -62,7 +64,9 @@ class MakePostType extends Command
             folders: $folders,
             className: $className,
             template: $this->getTemplate(),
-            postTypeSupports: $supports
+            postTypeSupports: $supports,
+            labelsCode: CommandService::objectLabelsCode('postType', $labels),
+            label: $labels['plural']
         );
 
         switch ($result) {

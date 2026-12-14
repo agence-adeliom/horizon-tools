@@ -13,6 +13,7 @@ use Adeliom\HorizonTools\Repositories\AbstractTaxonomyRepository;
 use Adeliom\HorizonTools\Taxonomies\AbstractTaxonomy;
 use Adeliom\HorizonTools\Templates\AbstractTemplate;
 use Illuminate\Console\Command;
+use Illuminate\Support\Str;
 
 class CommandService
 {
@@ -59,6 +60,73 @@ class CommandService
         return $commandInstance->choice($question, $taxonomies);
     }
 
+    /**
+     * Pose les questions des libellés du back-office : singulier, pluriel, genre et, si le nom commence par un h,
+     * s'il est aspiré. Les options --singular, --plural, --gender et --h-aspire de la commande y répondent d'avance.
+     *
+     * @return array{singular: string, plural: string, feminine: bool, elision: bool|null}
+     */
+    public static function askObjectLabels(Command $commandInstance, string $className): array
+    {
+        $singular = $commandInstance->option('singular');
+
+        while (!is_string($singular) || '' === trim($singular)) {
+            $singular = $commandInstance->ask('Singular name displayed in the back-office? (e.g. Offre)', Str::headline($className));
+        }
+
+        $singular = trim($singular);
+        $plural = $commandInstance->option('plural');
+
+        if (!is_string($plural) || '' === trim($plural)) {
+            $plural = $commandInstance->ask('Plural name?', ObjectLabelService::suggestPlural($singular));
+        }
+
+        $gender = $commandInstance->option('gender');
+
+        if (!in_array($gender, ['f', 'm'], true)) {
+            $gender = $commandInstance->choice('Grammatical gender of the name?', ['f' => 'feminine', 'm' => 'masculine'], 'm');
+            $gender = match ($gender) {
+                'feminine' => 'f',
+                'masculine' => 'm',
+                default => $gender,
+            };
+        }
+
+        $elision = null;
+
+        if (ObjectLabelService::startsWithH($singular)) {
+            $aspirated =
+                $commandInstance->option('h-aspire') ||
+                $commandInstance->confirm('Is the initial h aspirated? (yes for « le héros », no for « l’hôtel »)', default: false);
+            $elision = $aspirated ? false : null;
+        }
+
+        return [
+            'singular' => $singular,
+            'plural' => trim((string) $plural),
+            'feminine' => 'f' === $gender,
+            'elision' => $elision,
+        ];
+    }
+
+    /**
+     * Code PHP de l'appel à ObjectLabelService, à insérer dans un stub (qui importe la classe).
+     *
+     * @param 'postType'|'taxonomy' $method
+     * @param array{singular: string, plural: string, feminine: bool, elision: bool|null} $labels
+     */
+    public static function objectLabelsCode(string $method, array $labels): string
+    {
+        return sprintf(
+            'ObjectLabelService::%s(%s, %s, %s%s)',
+            $method,
+            var_export($labels['singular'], true),
+            var_export($labels['plural'], true),
+            $labels['feminine'] ? 'true' : 'false',
+            false === $labels['elision'] ? ', elision: false' : ''
+        );
+    }
+
     public static function handleClassCreation(
         string $type,
         string $filepath,
@@ -73,7 +141,9 @@ class CommandService
         bool $taxonomyVisibleInQuickEdit = true,
         bool $taxonomyVisibleInPost = true,
         array $postTypeSupports = [],
-        ?int $perPage = null
+        ?int $perPage = null,
+        ?string $labelsCode = null,
+        ?string $label = null
     ): string {
         $supportsString = '';
 
@@ -161,6 +231,8 @@ class CommandService
                     '%%POST_TYPE_SUPPORTS%%',
                     '%%POST_TYPE_SUPPORTS_REST%%',
                     '%%PER_PAGE%%',
+                    '%%LABELS%%',
+                    '%%LABEL%%',
                 ],
                 [
                     'App\\' . $folder . ($namespaceEnd ? '\\' . $namespaceEnd : ''),
@@ -180,6 +252,8 @@ class CommandService
                     $supportsString,
                     'true',
                     $perPage ?? 10,
+                    $labelsCode ?? '[]',
+                    var_export($label ?? $className, true),
                 ],
                 $template
             )

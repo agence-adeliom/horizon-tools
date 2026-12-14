@@ -11,7 +11,7 @@ use Adeliom\HorizonTools\Taxonomies\AbstractTaxonomy;
 
 class MakeTaxonomy extends Command
 {
-    protected $signature = 'make:taxonomy {name?}';
+    protected $signature = 'make:taxonomy {name?} {--singular= : Singular name displayed in the back-office} {--plural= : Plural name} {--gender= : f or m} {--h-aspire : The initial h is aspirated (« le héros »)}';
     protected $description = 'Create a new taxonomy';
 
     public function getPath(): string
@@ -36,6 +36,8 @@ class MakeTaxonomy extends Command
         while (null === $name) {
             $name = $this->ask('What is the relative path of the taxonomy? (Folder/Of/My/TaxonomyFile)');
         }
+
+        $labels = CommandService::askObjectLabels($this, CommandService::getFolderStructure($name)['class']);
 
         if ($this->confirm('Do you want to automatically link with an existing Post-Type?')) {
             $cpt = CommandService::choosePostType($this);
@@ -65,7 +67,9 @@ class MakeTaxonomy extends Command
             template: $this->getTemplate(),
             postTypes: $postTypes,
             taxonomyVisibleInQuickEdit: $visibleInQuickEdit,
-            taxonomyVisibleInPost: $visibleInPost
+            taxonomyVisibleInPost: $visibleInPost,
+            labelsCode: CommandService::objectLabelsCode('taxonomy', $labels),
+            label: $labels['plural']
         );
 
         switch ($result) {

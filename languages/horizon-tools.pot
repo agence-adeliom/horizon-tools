@@ -705,3 +705,59 @@ msgstr ""
 #: Services/SearchEngineService.php:443
 msgid "Résultats"
 msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:39
+msgid "Attributs de la page de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:40
+msgid "Insérer dans la page de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:41
+msgid "Téléversé sur cette page de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:42
+msgid "Filtrer la liste des pages de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:43
+msgid "Navigation de la liste des pages de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:44
+msgid "Liste des pages de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:45
+msgid "Page de confirmation publiée."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:46
+msgid "Page de confirmation publiée en privé."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:47
+msgid "Page de confirmation repassée en brouillon."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:48
+msgid "Page de confirmation mise à la corbeille."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:49
+msgid "Page de confirmation planifiée."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:50
+msgid "Page de confirmation mise à jour."
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:51
+msgid "Lien vers la page de confirmation"
+msgstr ""
+
+#: PostTypes/GravityFormConfirmationPageType.php:52
+msgid "Un lien vers une page de confirmation."
+msgstr ""

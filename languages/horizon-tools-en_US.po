@@ -686,3 +686,59 @@ msgstr "All articles"
 #: Services/SearchEngineService.php:443
 msgid "Résultats"
 msgstr "Results"
+
+#: PostTypes/GravityFormConfirmationPageType.php:39
+msgid "Attributs de la page de confirmation"
+msgstr "Confirmation page attributes"
+
+#: PostTypes/GravityFormConfirmationPageType.php:40
+msgid "Insérer dans la page de confirmation"
+msgstr "Insert into confirmation page"
+
+#: PostTypes/GravityFormConfirmationPageType.php:41
+msgid "Téléversé sur cette page de confirmation"
+msgstr "Uploaded to this confirmation page"
+
+#: PostTypes/GravityFormConfirmationPageType.php:42
+msgid "Filtrer la liste des pages de confirmation"
+msgstr "Filter confirmation pages list"
+
+#: PostTypes/GravityFormConfirmationPageType.php:43
+msgid "Navigation de la liste des pages de confirmation"
+msgstr "Confirmation pages list navigation"
+
+#: PostTypes/GravityFormConfirmationPageType.php:44
+msgid "Liste des pages de confirmation"
+msgstr "Confirmation pages list"
+
+#: PostTypes/GravityFormConfirmationPageType.php:45
+msgid "Page de confirmation publiée."
+msgstr "Confirmation page published."
+
+#: PostTypes/GravityFormConfirmationPageType.php:46
+msgid "Page de confirmation publiée en privé."
+msgstr "Confirmation page published privately."
+
+#: PostTypes/GravityFormConfirmationPageType.php:47
+msgid "Page de confirmation repassée en brouillon."
+msgstr "Confirmation page reverted to draft."
+
+#: PostTypes/GravityFormConfirmationPageType.php:48
+msgid "Page de confirmation mise à la corbeille."
+msgstr "Confirmation page moved to the Trash."
+
+#: PostTypes/GravityFormConfirmationPageType.php:49
+msgid "Page de confirmation planifiée."
+msgstr "Confirmation page scheduled."
+
+#: PostTypes/GravityFormConfirmationPageType.php:50
+msgid "Page de confirmation mise à jour."
+msgstr "Confirmation page updated."
+
+#: PostTypes/GravityFormConfirmationPageType.php:51
+msgid "Lien vers la page de confirmation"
+msgstr "Confirmation page link"
+
+#: PostTypes/GravityFormConfirmationPageType.php:52
+msgid "Un lien vers une page de confirmation."
+msgstr "A link to a confirmation page."

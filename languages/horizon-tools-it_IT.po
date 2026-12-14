@@ -706,3 +706,59 @@ msgstr "Tutti gli articoli"
 #: Services/SearchEngineService.php:443
 msgid "Résultats"
 msgstr "Risultati"
+
+#: PostTypes/GravityFormConfirmationPageType.php:39
+msgid "Attributs de la page de confirmation"
+msgstr "Attributi della pagina di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:40
+msgid "Insérer dans la page de confirmation"
+msgstr "Inserisci nella pagina di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:41
+msgid "Téléversé sur cette page de confirmation"
+msgstr "Caricato in questa pagina di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:42
+msgid "Filtrer la liste des pages de confirmation"
+msgstr "Filtra l’elenco delle pagine di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:43
+msgid "Navigation de la liste des pages de confirmation"
+msgstr "Navigazione dell’elenco delle pagine di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:44
+msgid "Liste des pages de confirmation"
+msgstr "Elenco delle pagine di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:45
+msgid "Page de confirmation publiée."
+msgstr "Pagina di conferma pubblicata."
+
+#: PostTypes/GravityFormConfirmationPageType.php:46
+msgid "Page de confirmation publiée en privé."
+msgstr "Pagina di conferma pubblicata privatamente."
+
+#: PostTypes/GravityFormConfirmationPageType.php:47
+msgid "Page de confirmation repassée en brouillon."
+msgstr "Pagina di conferma riportata in bozza."
+
+#: PostTypes/GravityFormConfirmationPageType.php:48
+msgid "Page de confirmation mise à la corbeille."
+msgstr "Pagina di conferma spostata nel cestino."
+
+#: PostTypes/GravityFormConfirmationPageType.php:49
+msgid "Page de confirmation planifiée."
+msgstr "Pagina di conferma programmata."
+
+#: PostTypes/GravityFormConfirmationPageType.php:50
+msgid "Page de confirmation mise à jour."
+msgstr "Pagina di conferma aggiornata."
+
+#: PostTypes/GravityFormConfirmationPageType.php:51
+msgid "Lien vers la page de confirmation"
+msgstr "Link alla pagina di conferma"
+
+#: PostTypes/GravityFormConfirmationPageType.php:52
+msgid "Un lien vers une page de confirmation."
+msgstr "Un link a una pagina di conferma."

@@ -208,6 +208,18 @@ Experience the versatility of WordPress Horizon Tools as you tailor your develop
 - **Create a Hook**: Construct a new Hook class with the `make:hook` command.
 - **Create a Repository**: Build a new Repository class with the `make:repository` command.
 
+#### French admin labels for PostTypes and Taxonomies
+
+`make:posttype` and `make:taxonomy` ask for the name displayed in the back-office: singular, plural (suggested), grammatical gender and, for a name starting with « h », whether the h is aspirated. The generated class then builds all its admin labels, with French articles and agreements:
+
+```php
+'labels' => ObjectLabelService::postType('Offre', 'Offres', true),          // Modifier l'offre, Nouvelle offre, Aucune offre trouvée
+'labels' => ObjectLabelService::taxonomy('Catégorie', 'Catégories', true),  // Ajouter une nouvelle catégorie
+'labels' => ObjectLabelService::postType('Héros', 'Héros', false, elision: false), // h aspiré : Modifier le héros
+```
+
+`Adeliom\HorizonTools\Services\ObjectLabelService` returns the 29 labels of a post type and the 22 labels of a taxonomy. It can replace the hand-written `labels` array of an existing class. The questions can be answered in advance: `--singular=Offre --plural=Offres --gender=f`, plus `--h-aspire` for an aspirated h.
+
 #### List elements with commands
 
 - **List PostTypes**: Retrieve a list of all PostTypes with the `list:posttypes` command.
