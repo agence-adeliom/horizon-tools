@@ -135,5 +135,5 @@ Known unsupported paths (documented in README « Limites connues »): classic AC
 - Prettier with `@prettier/plugin-php`: 140 char width, 4-space indent, single quotes, trailing commas
 - All files use `declare(strict_types=1)`
 - PSR-4 autoloading: `Adeliom\HorizonTools\` → `src/`
-- French language for WordPress admin labels in stubs and default strings. Post type and taxonomy labels come from `Services/ObjectLabelService::postType()` / `::taxonomy()`, fed with one `Labels/Noun` per language (`Noun::fr/en/de/es/it`, `Labels/Gender`); one grammar class per language in `Labels/Grammar/`, the noun is picked from `determine_locale()`. `make:posttype` / `make:taxonomy` ask the nouns for each language of `back-office.languages` through `CommandService::askObjectLabels()`
+- French language for WordPress admin labels in stubs and default strings. Post type and taxonomy labels come from `Services/ObjectLabelService::postType()` / `::taxonomy()`, fed with one `Labels/Noun` per language (`Noun::fr/en/de/es/it/ru/ar`, `Labels/Gender`); one grammar class per language in `Labels/Grammar/`, the noun is picked from `determine_locale()`. `make:posttype` / `make:taxonomy` ask the nouns for each language of `back-office.languages` through `CommandService::askObjectLabels()`
 - Typed parameters and return types on all methods

@@ -65,7 +65,15 @@ class CommandService
     /**
      * Exemples de noms affichés dans les questions, par langue.
      */
-    private const LABEL_EXAMPLES = ['fr' => 'Offre', 'en' => 'Job offer', 'de' => 'Stellenangebot', 'es' => 'Oferta', 'it' => 'Offerta'];
+    private const LABEL_EXAMPLES = [
+        'fr' => 'Offre',
+        'en' => 'Job offer',
+        'de' => 'Stellenangebot',
+        'es' => 'Oferta',
+        'it' => 'Offerta',
+        'ru' => 'Событие',
+        'ar' => 'مقال',
+    ];
 
     /**
      * Langues du back-office pour lesquelles make:posttype et make:taxonomy demandent les noms : option --languages
@@ -132,7 +140,7 @@ class CommandService
             $gender = null;
 
             if ('en' !== $language) {
-                $choices = ['f' => 'feminine', 'm' => 'masculine'] + ('de' === $language ? ['n' => 'neuter'] : []);
+                $choices = ['f' => 'feminine', 'm' => 'masculine'] + (in_array($language, ['de', 'ru'], true) ? ['n' => 'neuter'] : []);
                 $gender = $genders[$index] ?? null;
 
                 if (!isset($choices[$gender])) {

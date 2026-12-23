@@ -208,7 +208,7 @@ Experience the versatility of WordPress Horizon Tools as you tailor your develop
 - **Create a Hook**: Construct a new Hook class with the `make:hook` command.
 - **Create a Repository**: Build a new Repository class with the `make:repository` command.
 
-#### Admin labels for PostTypes and Taxonomies (fr, en, de, es, it)
+#### Admin labels for PostTypes and Taxonomies (fr, en, de, es, it, ru, ar)
 
 `make:posttype` and `make:taxonomy` ask, for each back-office language, the name displayed in the back-office: singular, plural (suggested), grammatical gender (not in English) and, for a French or Italian name starting with « h », the elision. The generated class then builds all its admin labels with the articles and agreements of each language:
 
@@ -219,13 +219,17 @@ Experience the versatility of WordPress Horizon Tools as you tailor your develop
     Noun::de('Stellenangebot', 'Stellenangebote', Gender::Neuter), // Neues Stellenangebot
     Noun::es('Oferta', 'Ofertas', Gender::Feminine),         // Nueva oferta, Oferta publicada.
     Noun::it('Offerta', 'Offerte', Gender::Feminine),        // Nuova offerta, Tutte le offerte
+    Noun::ru('Вакансия', 'Вакансии', Gender::Feminine),      // Новая вакансия, Редактировать вакансию
+    Noun::ar('وظيفة', 'وظائف', Gender::Feminine),            // وظيفة جديدة، تحرير الوظيفة
 ),
 'labels' => ObjectLabelService::taxonomy(Noun::fr('Catégorie', 'Catégories', Gender::Feminine)),
 'labels' => ObjectLabelService::postType(Noun::fr('Héros', 'Héros', Gender::Masculine, elision: false)), // h aspiré : le héros
 ```
 
 - `Adeliom\HorizonTools\Services\ObjectLabelService` returns the 29 labels of a post type and the 22 labels of a taxonomy, in the language of the back-office user (`determine_locale()`). Without a noun in that language, the first noun is used.
-- `Noun::fr()`, `Noun::es()` and `Noun::it()` need a masculine or feminine `Gender`, `Noun::de()` also accepts `Gender::Neuter`, `Noun::en()` has no gender. `elision: false` (French, Italian) handles an aspirated h; `an: true` forces « an » in English.
+- `Noun::fr()`, `Noun::es()` and `Noun::it()` need a masculine or feminine `Gender`, `Noun::de()` and `Noun::ru()` also accept `Gender::Neuter`, `Noun::ar()` needs a masculine or feminine one, `Noun::en()` has no gender. `elision: false` (French, Italian) handles an aspirated h; `an: true` forces « an » in English.
+- Russian: the accusative is deduced for things. Give it for people: `Noun::ru('Автор', 'Авторы', Gender::Masculine, accusative: 'автора', accusativePlural: 'авторов')`.
+- Arabic: write the nouns without the article, which is added to the last word. Give the definite forms for a noun followed by an adjective, or for a plural in « ون »: `Noun::ar('مؤلف', 'مؤلفون', Gender::Masculine, definitePlural: 'المؤلفين')`.
 - The languages asked by the commands come from the `languages` key of `config/back-office.php` (default `['fr']`), or from `--languages=fr,en`.
 - Questions can be answered in advance, one value per language in that order: `--singular=Offre --singular="Job offer" --plural=Offres --plural="Job offers" --gender=f`, plus `--h-aspire`.
 - `ObjectLabelService` can replace the hand-written `labels` array of an existing class.
