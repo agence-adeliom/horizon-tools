@@ -45,6 +45,17 @@ class SearchEngineOptionsAdmin extends AbstractAdmin
 
     public const SEARCH_PLACEHOLDER = '%SEARCH%';
 
+    /** Début du titre par défaut, par langue de contenu. L’anglais sert de repli. */
+    private const DEFAULT_TITLES = [
+        'fr' => 'Recherche pour',
+        'en' => 'Search for',
+        'de' => 'Suche nach',
+        'es' => 'Búsqueda de',
+        'it' => 'Ricerca per',
+        'ru' => 'Результаты поиска по запросу',
+        'ar' => 'نتائج البحث عن',
+    ];
+
     public function getFields(): ?iterable
     {
         yield Group::make(__('Moteur de recherche', 'horizon-tools'), self::FIELD_HORIZON_SEARCH)->fields([
@@ -52,7 +63,11 @@ class SearchEngineOptionsAdmin extends AbstractAdmin
             PostObject::make(__('Page des résultats', 'horizon-tools'), self::FIELD_SEARCH_RESULTS_PAGE)
                 ->nullable()
                 ->helperText(__('Laisser vide pour désactiver le moteur de recherche', 'horizon-tools')),
-            PostTypeSelectField::make(label: __('Types de contenus', 'horizon-tools'), name: self::FIELD_SEARCH_TYPES, with: ['page', 'post'])
+            PostTypeSelectField::make(
+                label: __('Types de contenus', 'horizon-tools'),
+                name: self::FIELD_SEARCH_TYPES,
+                with: ['page', 'post']
+            )
                 ->multiple()
                 ->conditionalLogic([$this->getCondition()])
                 ->helperText(__('Permet de sélectionner les types de contenus inclus dans le moteur de recherche', 'horizon-tools')),
@@ -70,13 +85,15 @@ class SearchEngineOptionsAdmin extends AbstractAdmin
                 ->required()
                 ->helperText($this->getHelperText())
                 ->conditionalLogic([$this->getCondition()])
-                ->default(sprintf('%s "%s"', __('Recherche pour', 'horizon-tools'), self::SEARCH_PLACEHOLDER)),
+                ->default(self::getDefaultTitle(determine_locale())),
             ImageField::make(__('Image d’arrière-plan', 'horizon-tools'), self::FIELD_SEARCH_HEADER_IMAGE)
                 ->helperText(__('Laisser vide pour la désactiver', 'horizon-tools'))
                 ->previewSize('thumbnail'),
             Tab::make(__('Apparence', 'horizon-tools'))->placement('left'),
             Message::make(__('Apparence - Aucune page définie', 'horizon-tools'))
-                ->body(__('Veuillez sélectionner une page de résultats pour configurer l’apparence du moteur de recherche.', 'horizon-tools'))
+                ->body(
+                    __('Veuillez sélectionner une page de résultats pour configurer l’apparence du moteur de recherche.', 'horizon-tools')
+                )
                 ->conditionalLogic([$this->getNotCondition()]),
             TrueFalse::make(__('Séparer par types', 'horizon-tools'), self::FIELD_SEPARATE_BY_TYPES)
                 ->stylized()
@@ -101,7 +118,9 @@ class SearchEngineOptionsAdmin extends AbstractAdmin
                 ->default('recherche'),
             Text::make(__('Paramètre GET pour la page', 'horizon-tools'), self::FIELD_PAGE_GET_PARAMETER)
                 ->conditionalLogic([$this->getCondition()])
-                ->helperText(__('Permet de définir le nom du paramètre GET utilisé pour la pagination (ne peut pas être "page").', 'horizon-tools'))
+                ->helperText(
+                    __('Permet de définir le nom du paramètre GET utilisé pour la pagination (ne peut pas être "page").', 'horizon-tools')
+                )
                 ->default('pagination'),
             Tab::make(__('SEO', 'horizon-tools'))->placement('left'),
             Message::make(__('SEO - Aucune page définie', 'horizon-tools'))
@@ -110,13 +129,24 @@ class SearchEngineOptionsAdmin extends AbstractAdmin
             Text::make(__('Titre de la page de résultats', 'horizon-tools'), self::FIELD_META_TITLE)
                 ->helperText($this->getHelperText())
                 ->conditionalLogic([$this->getCondition()])
-                ->default(sprintf('%s "%s"', __('Recherche pour', 'horizon-tools'), self::SEARCH_PLACEHOLDER)),
+                ->default(self::getDefaultTitle(determine_locale())),
             TrueFalse::make(__('Afficher la page dans le titre', 'horizon-tools'), self::FIELD_META_TITLE_ADD_PAGE)
                 ->stylized()
                 ->default(true)
                 ->helperText(__('Permet d’ajouter la page courante (sauf 1) au titre de la page de résultats.', 'horizon-tools'))
                 ->conditionalLogic([$this->getCondition()]),
         ]);
+    }
+
+    /**
+     * Le titre est affiché aux visiteurs : il dépend de la langue de contenu, sans passer par le catalogue, qui n’est
+     * chargé que dans la langue de l’utilisateur.
+     */
+    public static function getDefaultTitle(string $locale): string
+    {
+        $language = strtolower(substr($locale, 0, 2));
+
+        return sprintf('%s "%s"', self::DEFAULT_TITLES[$language] ?? self::DEFAULT_TITLES['en'], self::SEARCH_PLACEHOLDER);
     }
 
     private function getHelperText(): string

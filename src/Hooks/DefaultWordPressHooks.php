@@ -46,6 +46,10 @@ class DefaultWordPressHooks extends AbstractHook
                 4,
             ];
 
+            foreach ([SearchEngineOptionsAdmin::FIELD_SEARCH_HEADER_TITLE, SearchEngineOptionsAdmin::FIELD_META_TITLE] as $titleField) {
+                $filters[] = [sprintf('acf/load_field/name=%s', $titleField), [$this, 'handleSearchEngineDefaultTitle']];
+            }
+
             $excludedPostsFieldKey = sprintf(
                 'field_%s',
                 Key::hash(
@@ -437,6 +441,19 @@ EOF;
     private static function useMainColorTheme(): bool
     {
         return Config::get('back-office.login.useMainColorTheme', false);
+    }
+
+    /**
+     * Les réglages du moteur de recherche sont enregistrés par langue : le titre par défaut suit la langue modifiée,
+     * et non celle de l’utilisateur. Un champ du même nom, propre au projet, n’est pas touché.
+     */
+    public function handleSearchEngineDefaultTitle(mixed $field): mixed
+    {
+        if (is_array($field) && ($field['default_value'] ?? null) === SearchEngineOptionsAdmin::getDefaultTitle(determine_locale())) {
+            $field['default_value'] = SearchEngineOptionsAdmin::getDefaultTitle(SearchEngineService::getContentLocale());
+        }
+
+        return $field;
     }
 
     public function handleSearchEngineConfigUpdate(mixed $value, int|string $postId, array $field, mixed $original)

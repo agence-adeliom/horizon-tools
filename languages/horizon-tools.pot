@@ -113,11 +113,6 @@ msgstr ""
 msgid "Titre affiché dans le header"
 msgstr ""
 
-#: Admin/SearchEngineOptionsAdmin.php:73
-#: Admin/SearchEngineOptionsAdmin.php:113
-msgid "Recherche pour"
-msgstr ""
-
 #: Admin/SearchEngineOptionsAdmin.php:74
 msgid "Image d’arrière-plan"
 msgstr ""

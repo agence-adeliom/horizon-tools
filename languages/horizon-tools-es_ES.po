@@ -73,11 +73,6 @@ msgstr "Mostrar el rastro de migas"
 msgid "Titre affiché dans le header"
 msgstr "Título mostrado en la cabecera"
 
-#: Admin/SearchEngineOptionsAdmin.php:73
-#: Admin/SearchEngineOptionsAdmin.php:113
-msgid "Recherche pour"
-msgstr "Búsqueda de"
-
 #: Admin/SearchEngineOptionsAdmin.php:74
 msgid "Image d’arrière-plan"
 msgstr "Imagen de fondo"
