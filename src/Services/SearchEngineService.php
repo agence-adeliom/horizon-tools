@@ -15,6 +15,22 @@ class SearchEngineService
 {
     public const HORIZON_SEARCH_ENGINE_CONFIG_CACHE_KEY = 'search_engine_config';
 
+    private const CACHE_KEYS = [
+        self::HORIZON_SEARCH_ENGINE_CONFIG_CACHE_KEY,
+        'search_engine_get_parameter',
+        'search_engine_page_get_parameter',
+        'search_engine_excluded_IDs',
+        'search_engine_per_page',
+        'search_engine_separate_by_type',
+        'search_engine_post_types',
+        'search_engine_filter_by_type',
+        'search_engine_header_title',
+        'search_engine_meta_title',
+        'search_engine_display_breadcrumbs',
+        'search_engine_header_image',
+        'search_engine_add_page_to_meta_title',
+    ];
+
     public static $excludedIDs = [];
 
     public static function isSearchEngineEnabled(): bool
@@ -23,7 +39,8 @@ class SearchEngineService
     }
 
     /**
-     * Language suffix used to scope cache keys.
+     * Locale of the content being displayed or edited, used to scope cache keys
+     * and to pick the default titles.
      *
      * The search-engine options live on a Polylang-aware ACF options page, so
      * their values differ per language. Caching them under a single global key
@@ -35,7 +52,7 @@ class SearchEngineService
      * Mirrors the locale resolution of the ACF↔Polylang options bridge:
      * outside REST the current Polylang locale, otherwise the WordPress locale.
      */
-    private static function getCacheLanguageSuffix(): string
+    public static function getContentLocale(): string
     {
         if (!defined('REST_API') && function_exists('pll_current_language')) {
             $locale = pll_current_language('locale');
@@ -53,7 +70,22 @@ class SearchEngineService
      */
     private static function getCacheKey(string $base): string
     {
-        return $base . '_' . self::getCacheLanguageSuffix();
+        return $base . '_' . self::getContentLocale();
+    }
+
+    /**
+     * Forgets the cached options in every language: the "all languages" values
+     * are the fallback of the others.
+     */
+    public static function clearCache(): void
+    {
+        $locales = function_exists('pll_languages_list') ? pll_languages_list(['fields' => 'locale', 'hide_empty' => false]) : [];
+
+        foreach (array_unique([get_locale(), self::getContentLocale(), ...$locales]) as $locale) {
+            foreach (self::CACHE_KEYS as $key) {
+                Cache::forget($key . '_' . $locale);
+            }
+        }
     }
 
     public static function getSearchEngineConfigPageUrl(): false|string

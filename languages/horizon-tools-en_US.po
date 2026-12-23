@@ -73,10 +73,6 @@ msgstr "Show breadcrumb"
 msgid "Titre affiché dans le header"
 msgstr "Title displayed in the header"
 
-#: Admin/SearchEngineOptionsAdmin.php:73 Admin/SearchEngineOptionsAdmin.php:113
-msgid "Recherche pour"
-msgstr "Search for"
-
 #: Admin/SearchEngineOptionsAdmin.php:74
 msgid "Image d’arrière-plan"
 msgstr "Background image"

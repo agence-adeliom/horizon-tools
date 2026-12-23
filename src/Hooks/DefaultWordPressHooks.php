@@ -46,6 +46,10 @@ class DefaultWordPressHooks extends AbstractHook
                 4,
             ];
 
+            foreach ([SearchEngineOptionsAdmin::FIELD_SEARCH_HEADER_TITLE, SearchEngineOptionsAdmin::FIELD_META_TITLE] as $titleField) {
+                $filters[] = [sprintf('acf/load_field/name=%s', $titleField), [$this, 'handleSearchEngineDefaultTitle']];
+            }
+
             $excludedPostsFieldKey = sprintf(
                 'field_%s',
                 Key::hash(
@@ -297,11 +301,11 @@ EOF;
 
     public function removeWordPressCoreStyle(): void
     {
-        wp_dequeue_style( 'wp-block-library' ); // Remove WordPress core CSS
+        wp_dequeue_style('wp-block-library'); // Remove WordPress core CSS
         //   wp_dequeue_style( 'wp-block-library-theme' ); // Remove WordPress theme core CSS
         // wp_dequeue_style( 'classic-theme-styles' ); // Remove global styles inline CSS
         //wp_dequeue_style( 'wc-block-style' ); // Remove WooCommerce block CSS
-        wp_dequeue_style( 'global-styles' ); // Remove theme.json css
+        wp_dequeue_style('global-styles'); // Remove theme.json css
     }
 
     private function getStyleVars(): string
@@ -387,7 +391,7 @@ EOF;
 
         if ('font-library.php' === $pagenow) {
             wp_safe_redirect(admin_url());
-            exit;
+            exit();
         }
     }
 
@@ -439,9 +443,22 @@ EOF;
         return Config::get('back-office.login.useMainColorTheme', false);
     }
 
+    /**
+     * Les réglages du moteur de recherche sont enregistrés par langue : le titre par défaut suit la langue modifiée,
+     * et non celle de l’utilisateur. Un champ du même nom, propre au projet, n’est pas touché.
+     */
+    public function handleSearchEngineDefaultTitle(mixed $field): mixed
+    {
+        if (is_array($field) && ($field['default_value'] ?? null) === SearchEngineOptionsAdmin::getDefaultTitle(determine_locale())) {
+            $field['default_value'] = SearchEngineOptionsAdmin::getDefaultTitle(SearchEngineService::getContentLocale());
+        }
+
+        return $field;
+    }
+
     public function handleSearchEngineConfigUpdate(mixed $value, int|string $postId, array $field, mixed $original)
     {
-        Cache::forget(SearchEngineService::HORIZON_SEARCH_ENGINE_CONFIG_CACHE_KEY);
+        SearchEngineService::clearCache();
 
         return $value;
     }
