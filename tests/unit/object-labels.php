@@ -8,7 +8,7 @@ use Adeliom\HorizonTools\Services\CommandService;
 use Adeliom\HorizonTools\Services\ObjectLabelService;
 
 /*
- * Libellés générés par ObjectLabelService dans les 5 langues, choix de la langue et code inséré dans les stubs.
+ * Libellés générés par ObjectLabelService dans les 7 langues, choix de la langue et code inséré dans les stubs.
  * Lancé par tests/run.php, sans WordPress.
  */
 
@@ -31,6 +31,9 @@ hz_check(
     $l['edit_item'] === 'Modifier le portrait' && $l['uploaded_to_this_item'] === 'Téléversé sur ce portrait',
     'fr : « le portrait », « ce portrait »'
 );
+hz_check($l['attributes'] === 'Attributs du portrait', 'fr : contraction « du portrait »');
+hz_check($post(Noun::fr('Article', 'Articles', Gender::Masculine))['attributes'] === "Attributs de l'article", 'fr : « de l’article »');
+hz_check($post(Noun::fr('Page', 'Pages', Gender::Feminine))['attributes'] === 'Attributs de la page', 'fr : « de la page »');
 hz_check($post(Noun::fr('Hôtel', 'Hôtels', Gender::Masculine))['edit_item'] === "Modifier l'hôtel", 'fr : h muet par défaut');
 $l = $post(Noun::fr('Héros', 'Héros', Gender::Masculine, elision: false));
 hz_check($l['edit_item'] === 'Modifier le héros' && $l['new_item'] === 'Nouveau héros', 'fr : h aspiré avec elision: false');
@@ -107,7 +110,49 @@ hz_check(
     'it : taxonomie au féminin'
 );
 
+// Russe : 3 genres, accusatif déduit ou fourni.
+$l = $post(Noun::ru('Событие', 'События', Gender::Neuter));
+hz_check($l['new_item'] === 'Новое событие' && $l['item_updated'] === 'Событие обновлено.', 'ru : accords au neutre');
+hz_check($l['edit_item'] === 'Редактировать событие' && $l['not_found'] === 'События не найдены', 'ru : neutre, accusatif identique');
+hz_check(count($l) === 29, 'ru : 29 libellés');
+$l = $post(Noun::ru('Статья', 'Статьи', Gender::Feminine));
+hz_check($l['edit_item'] === 'Редактировать статью' && $l['new_item'] === 'Новая статья', 'ru : féminin, accusatif en -ю');
+hz_check($l['item_trashed'] === 'Статья перемещена в корзину.', 'ru : participe au féminin');
+$l = $post(Noun::ru('Целевая страница', 'Целевые страницы', Gender::Feminine));
+hz_check($l['edit_item'] === 'Редактировать целевую страницу', 'ru : adjectif et nom à l’accusatif');
+$l = $post(Noun::ru('Автор', 'Авторы', Gender::Masculine, accusative: 'автора', accusativePlural: 'авторов'));
+hz_check($l['edit_item'] === 'Редактировать автора' && $l['view_items'] === 'Просмотреть авторов', 'ru : accusatif fourni');
+hz_check($l['all_items'] === 'Все авторы' && $l['item_published'] === 'Автор опубликован.', 'ru : nominatif conservé');
+$l = $tax(Noun::ru('Категория статьи', 'Категории статей', Gender::Feminine));
+hz_check($l['update_item'] === 'Обновить категорию статьи', 'ru : complément du nom invariable');
+hz_check(count($l) === 22, 'ru : 22 libellés');
+
+// Arabe : article défini, adjectif accordé.
+$l = $post(Noun::ar('مقال', 'مقالات', Gender::Masculine));
+hz_check($l['edit_item'] === 'تحرير المقال' && $l['all_items'] === 'جميع المقالات', 'ar : article défini');
+hz_check($l['add_new_item'] === 'إضافة مقال جديد' && $l['name'] === 'مقالات', 'ar : adjectif au masculin, nom sans article');
+hz_check(count($l) === 29, 'ar : 29 libellés');
+$l = $tax(Noun::ar('فئة مقال', 'فئات مقالات', Gender::Feminine));
+hz_check($l['edit_item'] === 'تحرير فئة المقال' && $l['all_items'] === 'جميع فئات المقالات', 'ar : annexion, article sur le dernier mot');
+hz_check($l['new_item_name'] === 'اسم فئة المقال الجديدة', 'ar : adjectif défini au féminin');
+hz_check(count($l) === 22, 'ar : 22 libellés');
+$l = $post(Noun::ar('مؤلف', 'مؤلفون', Gender::Masculine, definitePlural: 'المؤلفين'));
+hz_check($l['view_items'] === 'عرض المؤلفين' && $l['view_item'] === 'عرض المؤلف', 'ar : pluriel défini fourni');
+
+// Mêmes clés dans toutes les langues.
+foreach (['postType', 'taxonomy'] as $method) {
+    $keys = array_keys(ObjectLabelService::$method(Noun::en('Event', 'Events')));
+    $same = array_filter(
+        [Noun::ru('Событие', 'События', Gender::Neuter), Noun::ar('حدث', 'أحداث', Gender::Masculine)],
+        static fn(Noun $noun): bool => array_keys(ObjectLabelService::$method($noun)) === $keys
+    );
+    hz_check(count($same) === 2, "$method : ru et ar ont les mêmes clés que l’anglais");
+}
+
 // Choix de la langue.
+$locales = [Noun::en('Event', 'Events'), Noun::ru('Событие', 'События', Gender::Neuter), Noun::ar('حدث', 'أحداث', Gender::Masculine)];
+hz_check(ObjectLabelService::nounForLocale($locales, 'ru_RU')->language === 'ru', 'Langue : ru_RU -> nom russe');
+hz_check(ObjectLabelService::nounForLocale($locales, 'ar')->language === 'ar', 'Langue : ar -> nom arabe');
 $nouns = [Noun::fr('Offre', 'Offres', Gender::Feminine), Noun::en('Job offer', 'Job offers')];
 hz_check(ObjectLabelService::nounForLocale($nouns, 'en_GB')->language === 'en', 'Langue : en_GB -> nom anglais');
 hz_check(ObjectLabelService::nounForLocale($nouns, 'fr_BE')->language === 'fr', 'Langue : fr_BE -> nom français');
@@ -116,9 +161,9 @@ hz_check(ObjectLabelService::nounForLocale($nouns, 'de_DE_formal')->language ===
 // Validation.
 try {
     Noun::fr('Offre', 'Offres', Gender::Neuter);
-    hz_check(false, 'Le neutre est refusé hors allemand');
+    hz_check(false, 'Le neutre est refusé hors allemand et russe');
 } catch (InvalidArgumentException) {
-    hz_check(true, 'Le neutre est refusé hors allemand');
+    hz_check(true, 'Le neutre est refusé hors allemand et russe');
 }
 
 // Pluriels proposés.
@@ -135,6 +180,14 @@ hz_check(
     ObjectLabelService::suggestPlural('Prodotto', 'it') === 'Prodotti' && ObjectLabelService::suggestPlural('Pagina', 'it') === 'Pagine',
     'Pluriel it'
 );
+
+hz_check(
+    ObjectLabelService::suggestPlural('Событие', 'ru') === 'События' &&
+        ObjectLabelService::suggestPlural('Книга', 'ru') === 'Книги' &&
+        ObjectLabelService::suggestPlural('Документ', 'ru') === 'Документы',
+    'Pluriel ru'
+);
+hz_check(ObjectLabelService::suggestPlural('مقال', 'ar') === 'مقال', 'Pluriel ar : singulier proposé');
 
 // Code inséré dans les stubs.
 $fr = ['language' => 'fr', 'singular' => "Fiche d'aide", 'plural' => "Fiches d'aide", 'gender' => 'f', 'elision' => null];

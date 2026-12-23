@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Adeliom\HorizonTools\Services;
 
 use Adeliom\HorizonTools\Labels\Grammar\AbstractGrammar;
+use Adeliom\HorizonTools\Labels\Grammar\ArabicGrammar;
 use Adeliom\HorizonTools\Labels\Grammar\EnglishGrammar;
 use Adeliom\HorizonTools\Labels\Grammar\FrenchGrammar;
 use Adeliom\HorizonTools\Labels\Grammar\GermanGrammar;
 use Adeliom\HorizonTools\Labels\Grammar\ItalianGrammar;
+use Adeliom\HorizonTools\Labels\Grammar\RussianGrammar;
 use Adeliom\HorizonTools\Labels\Grammar\SpanishGrammar;
 use Adeliom\HorizonTools\Labels\Noun;
 use InvalidArgumentException;
@@ -34,6 +36,8 @@ final class ObjectLabelService
         'de' => GermanGrammar::class,
         'es' => SpanishGrammar::class,
         'it' => ItalianGrammar::class,
+        'ru' => RussianGrammar::class,
+        'ar' => ArabicGrammar::class,
     ];
 
     /**
