@@ -297,11 +297,11 @@ EOF;
 
     public function removeWordPressCoreStyle(): void
     {
-        wp_dequeue_style( 'wp-block-library' ); // Remove WordPress core CSS
+        wp_dequeue_style('wp-block-library'); // Remove WordPress core CSS
         //   wp_dequeue_style( 'wp-block-library-theme' ); // Remove WordPress theme core CSS
         // wp_dequeue_style( 'classic-theme-styles' ); // Remove global styles inline CSS
         //wp_dequeue_style( 'wc-block-style' ); // Remove WooCommerce block CSS
-        wp_dequeue_style( 'global-styles' ); // Remove theme.json css
+        wp_dequeue_style('global-styles'); // Remove theme.json css
     }
 
     private function getStyleVars(): string
@@ -387,7 +387,7 @@ EOF;
 
         if ('font-library.php' === $pagenow) {
             wp_safe_redirect(admin_url());
-            exit;
+            exit();
         }
     }
 
@@ -441,7 +441,7 @@ EOF;
 
     public function handleSearchEngineConfigUpdate(mixed $value, int|string $postId, array $field, mixed $original)
     {
-        Cache::forget(SearchEngineService::HORIZON_SEARCH_ENGINE_CONFIG_CACHE_KEY);
+        SearchEngineService::clearCache();
 
         return $value;
     }
