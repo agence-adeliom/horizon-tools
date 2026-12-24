@@ -45,7 +45,9 @@ class PostHooks extends AbstractHook
             ];
         }
 
-        $wp_rewrite->rules = $new_rules + $wp_rewrite->rules;
+        // Filtre du cœur pour les règles des articles : Polylang y ajoute la langue (/es/<prefix>/<nom>/). Sans lui, les
+        // articles des langues dont le code figure dans l'URL seraient en 404.
+        $wp_rewrite->rules = apply_filters('post_rewrite_rules', $new_rules) + $wp_rewrite->rules;
     }
 
     public function change_blog_links($post_link, $id = 0, bool $leaveName = false)
