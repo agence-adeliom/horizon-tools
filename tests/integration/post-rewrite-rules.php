@@ -15,6 +15,7 @@ require __DIR__ . '/bootstrap.php';
  * - /%postname%/ : le préfixe ne vient que du filtre post_link, les catégories sont sous /category/ ;
  * - /<prefix>/%postname%/ (cas d'Aster) : les catégories sont sous /<prefix>/category/.
  * Les URL viennent des fonctions de lien du cœur (permalien, catégorie, flux, embed).
+ * Avec Polylang, un article est aussi créé dans une langue dont le code figure dans l'URL (/es/<prefix>/<nom>/).
  * La taxonomie category est rendue publique et les filtres qui retirent /category/ sont mis de côté pendant le contrôle.
  * Les données de test sont supprimées, la structure, category_base et les règles sont restaurées à la fin.
  */
@@ -165,6 +166,39 @@ try {
 
     $GLOBALS['hz_ids']['posts'][] = $postId;
 
+    // Première langue dont le code figure dans l'URL : aucune sans Polylang, ou sur un site d'une seule langue.
+    $languageCode = null;
+    $translatedId = 0;
+
+    foreach (function_exists('pll_languages_list') ? pll_languages_list() : [] as $code) {
+        if (str_contains((string) wp_parse_url(pll_home_url($code), PHP_URL_PATH), "/$code/")) {
+            $languageCode = $code;
+            break;
+        }
+    }
+
+    if ($languageCode === null) {
+        echo 'Aucune langue dans les URL : adresses traduites non contrôlées.' . PHP_EOL;
+    } else {
+        pll_set_post_language($postId, pll_default_language());
+        $translatedId = wp_insert_post(
+            [
+                'post_type' => 'post',
+                'post_status' => 'publish',
+                'post_title' => 'HZ test règle article traduit',
+                'post_name' => 'hz-test-regle-article-traduit',
+            ],
+            true
+        );
+
+        if (is_wp_error($translatedId)) {
+            throw new RuntimeException('Création de l’article traduit de test : ' . $translatedId->get_error_message());
+        }
+
+        $GLOBALS['hz_ids']['posts'][] = $translatedId;
+        pll_set_post_language($translatedId, $languageCode);
+    }
+
     // Page dont le chemin est le préfixe (page des articles d'un site), pour sa pagination /<prefix>/page/2/.
     if (!get_page_by_path($prefix)) {
         $pageId = wp_insert_post(
@@ -219,6 +253,22 @@ try {
             'Page 2 des commentaires',
             fn(WP_Query $q): bool => (int) $q->get('cpage') === 2
         );
+
+        if ($languageCode !== null) {
+            $translatedLink = get_permalink($translatedId);
+
+            hz_check(
+                $translatedLink === home_url("/$languageCode/$prefix/hz-test-regle-article-traduit/"),
+                "Permalien préfixé en « $languageCode » : $translatedLink"
+            );
+            hz_check_post($translatedLink, $translatedId, "Article en « $languageCode »");
+            hz_check_post(
+                trailingslashit($translatedLink) . 'feed/rss2/',
+                $translatedId,
+                "Flux RSS2 de l’article en « $languageCode »",
+                fn(WP_Query $q): bool => $q->get('feed') === 'rss2'
+            );
+        }
 
         hz_check_category($categoryLink, $termId, 'Archive de la catégorie');
         hz_check_category(get_category_feed_link($termId), $termId, 'Flux de la catégorie', fn(WP_Query $q): bool => $q->is_feed());
